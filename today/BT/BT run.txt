@@ -1,0 +1,33 @@
+npm install -g truffle
+truffle init
+
+- In the truffle config files change the port to 7545 (or blockchain port number from ganache), and evmVersion to London
+
+- Add the code
+
+- In migrate folder write a 2_deploy_contract.js
+
+const Bank = artifacts.require("Bank");
+const StudentData = artifacts.require("StudentData");
+
+module.exports = function (deployer) {
+  deployer.deploy(Bank);
+  deployer.deploy(StudentData);
+};
+
+truffle migrate --reset OR truffle migrate --reset --network development
+
+const bank = await Bank.deployed()
+bank.address
+await bank.deposit({ from: accounts[0], value: web3.utils.toWei('1', 'ether') })
+(await bank.getBalance()).toString()
+await bank.withdraw(web3.utils.toWei('0.5', 'ether'), { from: accounts[0] })
+(await bank.getBalance()).toString()
+
+
+const student = await StudentData.deployed()
+await student.addStudent(1, "Alice", 20, "CS", { from: accounts[0] })
+(await student.getStudentCount()).toString()
+await student.getStudent(0)
+accounts
+(web3.utils.fromWei(await web3.eth.getBalance(accounts[0]), 'ether'))
